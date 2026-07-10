@@ -1,0 +1,94 @@
+=== HomeGuard Security System ===
+Mode: AWAY
+
+Time: 14:30:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Back Door: CLOSED
+[READING] Kitchen Temperature: 68°F (Normal)
+[READING] Bedroom Temperature: 70°F (Normal)
+[READING] Bedroom Smoke: CLEAR
+[LOG] [14:30:00] All readings processed. No alerts.
+
+Time: 14:31:00
+[READING] Living Room Motion: Motion detected
+[READING] Front Door: OPENED
+[READING] Back Door: CLOSED
+[READING] Kitchen Temperature: 68°F (Normal)
+[READING] Bedroom Temperature: 72°F (Normal)
+[READING] Bedroom Smoke: CLEAR
+[ALERT!] 🚨 HIGH: SECURITY: Living Room motion detected while in AWAY mode!
+[LOG] [14:31:00] Sending notification to homeowner...
+[ALERT!] 🚨 HIGH: SECURITY: Front Door opened while in AWAY mode!
+[LOG] [14:31:00] Sending notification to homeowner...
+[ALERT!] 🔥 CRITICAL: SECURITY: Multiple security sensors triggered at the same time. Possible break-in!
+[LOG] [14:31:00] Sending notification to homeowner...
+
+Time: 14:32:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Back Door: CLOSED
+[READING] Kitchen Temperature: 32°F (Frozen pipe risk)
+[READING] Bedroom Temperature: 72°F (Normal)
+[READING] Bedroom Smoke: CLEAR
+[ALERT!] 🔥 CRITICAL: SAFETY: Kitchen temperature is 32°F. Frozen pipe risk!
+[LOG] [14:32:00] Sending notification to homeowner...
+
+Time: 14:33:00
+[READING] Living Room Motion: No activity
+[READING] Front Door: CLOSED
+[READING] Back Door: CLOSED
+[READING] Kitchen Temperature: 99°F (Too hot)
+[READING] Bedroom Temperature: 72°F (Normal)
+[READING] Bedroom Smoke: SMOKE DETECTED
+[ALERT!] 🔥 CRITICAL: SAFETY: Kitchen temperature is 99°F. Equipment failure or fire risk!
+[LOG] [14:33:00] Sending notification to homeowner...
+[ALERT!] 🔥 CRITICAL: SAFETY: Bedroom smoke detected!
+[LOG] [14:33:00] Sending notification to homeowner...
+
+=== Alert Log DataFrame ===
+    time severity category     sensor_id                                                                  message
+14:31:00     HIGH SECURITY living_motion                          Living Room motion detected while in AWAY mode!
+14:31:00     HIGH SECURITY    front_door                                    Front Door opened while in AWAY mode!
+14:31:00 CRITICAL SECURITY        system Multiple security sensors triggered at the same time. Possible break-in!
+14:32:00 CRITICAL   SAFETY  kitchen_temp                           Kitchen temperature is 32°F. Frozen pipe risk!
+14:33:00 CRITICAL   SAFETY  kitchen_temp             Kitchen temperature is 99°F. Equipment failure or fire risk!
+14:33:00 CRITICAL   SAFETY bedroom_smoke                                                  Bedroom smoke detected!
+
+=== Alert Summary by pandas ===
+severity category  total_alerts
+CRITICAL   SAFETY             3
+CRITICAL SECURITY             1
+    HIGH SECURITY             2
+
+=== Edge Case Test: Door Left Open ===
+Time: 15:00:00
+[READING] Front Door: OPENED
+Time: 15:01:00
+[READING] Front Door: OPENED
+Time: 15:02:00
+[READING] Front Door: OPENED
+Time: 15:03:00
+[READING] Front Door: OPENED
+Time: 15:04:00
+[READING] Front Door: OPENED
+Time: 15:05:00
+[READING] Front Door: OPENED
+[ALERT!] 🔔 LOW: COMFORT: Front Door has been open for more than 5 minutes.
+
+=== Edge Case Alert DataFrame ===
+    time severity category  sensor_id                                           message
+15:05:00      LOW  COMFORT front_door Front Door has been open for more than 5 minutes.
+
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 720, in _warm_feature_flows
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 704, in _warm_collaboration_flows
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/generated/interface/models.py", line 30820, in hydrate_crdt_from_proto
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/remote.py", line 749, in __call__
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/client.py", line 150, in call
+artifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.
